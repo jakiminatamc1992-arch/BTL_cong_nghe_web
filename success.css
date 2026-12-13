@@ -1,0 +1,30 @@
+/* Trang đặt hàng thành công */
+
+.success-panel {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: clamp(32px, 5.3vw, 76px) clamp(24px, 4.2vw, 60px);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.success-title {
+  margin-bottom: 6px;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 1.05;
+}
+
+.success-meta {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.success-note {
+  max-width: 520px;
+  font-size: 13px;
+}
+
+.success-panel .button {
+  margin-top: 10px;
+}

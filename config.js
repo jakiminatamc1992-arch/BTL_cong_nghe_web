@@ -1,109 +1,109 @@
-
-
 const DisplayProducts = () => {
-    document.querySelector(".product-grid").innerHTML =
-        products.map((product, index) => `
+  document.querySelector(".product-grid").innerHTML = products
+    .map(
+      (product, index) => `
             copy code cua nguyen vao day
-        `).join("");
+        `,
+    )
+    .join("");
 };
 
 DisplayProducts();
 
-
 // thêm id class cho trang thanh toán bên html
 
 const validateForm = () => {
-    // Lay gia tri tu cac o input
-    const fullname = document.querySelector("#fullname").value.trim();
-    const phone = document.querySelector("#phone").value.trim();
-    const email = document.querySelector("#email").value.trim();
-    const address = document.querySelector("#address").value.trim();
-    const payment = document.querySelector('input[name="payment"]:checked');
+  // Lay gia tri tu cac o input
+  const fullname = document.querySelector("#fullname").value.trim();
+  const phone = document.querySelector("#phone").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const address = document.querySelector("#address").value.trim();
+  const payment = document.querySelector('input[name="payment"]:checked');
 
-    // Xoa thong bao loi cu
-    document.querySelectorAll(".error").forEach(error => {
-        error.textContent = "";
-    });
+  // Xoa thong bao loi cu
+  document.querySelectorAll(".error").forEach((error) => {
+    error.textContent = "";
+  });
 
-    let isValid = true;
+  let isValid = true;
 
-    // Kiem tra ho ten
-    if (fullname === "") {
-        document.querySelector("#fullname-error").textContent =
-            "Vui long nhap ho ten";
-        isValid = false;
-    }
+  // Kiem tra ho ten
+  if (fullname === "") {
+    document.querySelector("#fullname-error").textContent =
+      "Vui long nhap ho ten";
+    isValid = false;
+  }
 
-    // Kiem tra so dien thoai
-    if (phone === "") {
-        document.querySelector("#phone-error").textContent =
-            "Vui long nhap so dien thoai";
-        isValid = false;
-    }
+  // Kiem tra so dien thoai
+  if (phone === "") {
+    document.querySelector("#phone-error").textContent =
+      "Vui long nhap so dien thoai";
+    isValid = false;
+  }
 
-    // Kiem tra email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Kiem tra email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (email === "") {
-        document.querySelector("#email-error").textContent =
-            "Vui long nhap email";
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        document.querySelector("#email-error").textContent =
-            "Email khong hop le";
-        isValid = false;
-    }
+  if (email === "") {
+    document.querySelector("#email-error").textContent = "Vui long nhap email";
+    isValid = false;
+  } else if (!emailRegex.test(email)) {
+    document.querySelector("#email-error").textContent = "Email khong hop le";
+    isValid = false;
+  }
 
-    // Kiem tra dia chi
-    if (address === "") {
-        document.querySelector("#address-error").textContent =
-            "Vui long nhap dia chi";
-        isValid = false;
-    }
+  // Kiem tra dia chi
+  if (address === "") {
+    document.querySelector("#address-error").textContent =
+      "Vui long nhap dia chi";
+    isValid = false;
+  }
 
-    // Kiem tra phuong thuc thanh toan
-    if (!payment) {
-        document.querySelector("#payment-error").textContent =
-            "Vui long chon phuong thuc thanh toan";
-        isValid = false;
-    }
+  // Kiem tra phuong thuc thanh toan
+  if (!payment) {
+    document.querySelector("#payment-error").textContent =
+      "Vui long chon phuong thuc thanh toan";
+    isValid = false;
+  }
 
-    return isValid;
+  return isValid;
 };
 
 // Xu ly submit form
 document.querySelector("#checkout-form").addEventListener("submit", (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (validateForm()) {
-        alert("Thong tin hop le! Tien hanh dat hang.");
-    }
+  if (validateForm()) {
+    alert("Thong tin hop le! Tien hanh dat hang.");
+  }
 });
-
 
 const cartContainer = document.querySelector("#cart-container");
 const cartSummary = document.querySelector("#cart-summary");
 
-function displayCart() { // hàm giỏ hàng
-    
-    // Lay du lieu gio hang
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+function displayCart() {
+  // hàm giỏ hàng
 
-    // Neu gio hang trong
-    if (cart.length === 0) {
-        cartContainer.innerHTML = `
+  // Lay du lieu gio hang
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Neu gio hang trong
+  if (cart.length === 0) {
+    cartContainer.innerHTML = `
             <div class="empty-cart">
                 <h3>Giỏ hàng của bạn đang trống.</h3>
                 <a href="shop.html">Khám phá cửa hàng →</a>
             </div>
         `;
 
-        cartSummary.innerHTML = "";
-        return;
-    }
+    cartSummary.innerHTML = "";
+    return;
+  }
 
-    // Hien thi danh sach san pham
-    cartContainer.innerHTML = cart.map(item => `
+  // Hien thi danh sach san pham
+  cartContainer.innerHTML = cart
+    .map(
+      (item) => `
         <div class="cart-item">
             <img src="${item.image}" alt="${item.name}">
 
@@ -117,18 +117,21 @@ function displayCart() { // hàm giỏ hàng
                 ${(item.price * item.quantity).toLocaleString("vi-VN")} đ
             </strong>
         </div>
-    `).join("");
+    `,
+    )
+    .join("");
 
-    // Tinh tien
-    const subtotal = cart.reduce(
-        (total, item) => total + item.price * item.quantity, 0
-    );
+  // Tinh tien
+  const subtotal = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
 
-    const shipping = 30000;
-    const total = subtotal + shipping;
+  const shipping = 30000;
+  const total = subtotal + shipping;
 
-    // Hien thi tom tat don hang
-    cartSummary.innerHTML = `
+  // Hien thi tom tat don hang
+  cartSummary.innerHTML = `
         <div class="summary-box">
             <h3>TÓM TẮT ĐƠN HÀNG</h3>
 

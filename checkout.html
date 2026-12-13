@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Thanh toán đơn hàng tại Original." />
+    <title>Thanh toán | Original</title>
+    <link rel="stylesheet" href="skin.css" />
+    <link rel="stylesheet" href="checkout.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+    <header class="site-header">
+      <p class="shipping-banner">Miễn phí vận chuyển cho đơn từ 1.200.000 ₫</p>
+      <div class="container header-inner">
+        <a class="wordmark" href="index.html" aria-label="Original – Trang chủ">ORIGINAL.</a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html">Trang chủ</a>
+          <a href="shop.html">Cửa hàng</a>
+        </nav>
+        <a class="cart-button" href="cart.html">
+          <img src="assets/shopping-bag.svg" alt="" width="19" height="19" />
+          <span id="cart-label">Giỏ hàng</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container page" id="noi-dung">
+      <div id="checkout-content">
+        <a class="underlined-link back-link" href="cart.html"><span aria-hidden="true">←</span> Quay lại giỏ hàng</a>
+        <h1 class="display page-title">THANH TOÁN</h1>
+
+        <form class="checkout-layout" id="checkout-form" novalidate>
+          <div class="checkout-fields">
+            <h2 class="display section-title">THÔNG TIN GIAO HÀNG</h2>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fullname">Họ và tên</label>
+                <input id="fullname" name="fullname" type="text" autocomplete="name" placeholder="Nguyễn Minh Anh" aria-describedby="fullname-error" />
+                <p class="error" id="fullname-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="090 000 0000" aria-describedby="phone-error" />
+                <p class="error" id="phone-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="minh.anh@example.com" aria-describedby="email-error" />
+              <p class="error" id="email-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="address">Địa chỉ giao hàng</label>
+              <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Số nhà, tên đường, phường/xã và tỉnh/thành" aria-describedby="address-error" />
+              <p class="error" id="address-error" role="alert"></p>
+            </div>
+
+            <hr />
+
+            <fieldset class="payment">
+              <legend class="display section-title">PHƯƠNG THỨC THANH TOÁN</legend>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod" checked />
+                <span>Thanh toán khi nhận hàng (COD)</span>
+              </label>
+              <p class="error" id="payment-error" role="alert"></p>
+            </fieldset>
+          </div>
+
+          <aside class="summary-box" aria-label="Tóm tắt đơn hàng">
+            <h2 class="display summary-title">TÓM TẮT ĐƠN HÀNG</h2>
+            <div id="order-items"></div>
+            <hr />
+            <p class="summary-row"><span>Tạm tính</span><span id="sum-subtotal"></span></p>
+            <p class="summary-row"><span>Phí vận chuyển</span><span id="sum-shipping"></span></p>
+            <hr />
+            <p class="summary-row summary-total"><span>Tổng cộng</span><span id="sum-total"></span></p>
+            <button class="button button-dark" type="submit">Đặt hàng <span aria-hidden="true">→</span></button>
+          </aside>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="wordmark footer-wordmark" href="index.html">ORIGINAL.</a>
+          <p class="footer-tagline">Streetwear unisex cho nhịp sống thành phố.</p>
+        </div>
+        <div class="shipping">
+          <p class="shipping-title">Giao hàng toàn quốc</p>
+          <p>Đổi size trong 7 ngày kể từ khi nhận hàng.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>
