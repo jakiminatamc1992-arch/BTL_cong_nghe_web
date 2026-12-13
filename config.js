@@ -79,3 +79,81 @@ document.querySelector("#checkout-form").addEventListener("submit", (e) => {
         alert("Thong tin hop le! Tien hanh dat hang.");
     }
 });
+
+
+const cartContainer = document.querySelector("#cart-container");
+const cartSummary = document.querySelector("#cart-summary");
+
+function displayCart() { // hàm giỏ hàng
+    
+    // Lay du lieu gio hang
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Neu gio hang trong
+    if (cart.length === 0) {
+        cartContainer.innerHTML = `
+            <div class="empty-cart">
+                <h3>Giỏ hàng của bạn đang trống.</h3>
+                <a href="shop.html">Khám phá cửa hàng →</a>
+            </div>
+        `;
+
+        cartSummary.innerHTML = "";
+        return;
+    }
+
+    // Hien thi danh sach san pham
+    cartContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="cart-info">
+                <h3>${item.name}</h3>
+                <p>${item.category}</p>
+                <p>Số lượng: ${item.quantity}</p>
+            </div>
+
+            <strong>
+                ${(item.price * item.quantity).toLocaleString("vi-VN")} đ
+            </strong>
+        </div>
+    `).join("");
+
+    // Tinh tien
+    const subtotal = cart.reduce(
+        (total, item) => total + item.price * item.quantity, 0
+    );
+
+    const shipping = 30000;
+    const total = subtotal + shipping;
+
+    // Hien thi tom tat don hang
+    cartSummary.innerHTML = `
+        <div class="summary-box">
+            <h3>TÓM TẮT ĐƠN HÀNG</h3>
+
+            <p>
+                <span>Tạm tính</span>
+                <span>${subtotal.toLocaleString("vi-VN")} đ</span>
+            </p>
+
+            <p>
+                <span>Phí vận chuyển</span>
+                <span>${shipping.toLocaleString("vi-VN")} đ</span>
+            </p>
+
+            <hr>
+
+            <p class="total">
+                <strong>Tổng cộng</strong>
+                <strong>${total.toLocaleString("vi-VN")} đ</strong>
+            </p>
+
+            <a href="checkout.html" class="checkout-btn">
+                Tiến hành thanh toán →
+            </a>
+        </div>
+    `;
+}
+
+displayCart();
