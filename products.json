@@ -1,7 +1,30 @@
 [
     {
-        "name": "",
-        "price": ,
-        "image": "image/"
-    }  //dùng , để chia
+        "name": "Core Tee",
+        "price": 420000,
+        "image": "assets/core-tee.webp",
+        "description": "Áo thun / Đen wash",
+        "alt": "Áo thun Core Tee màu đen wash"
+    },
+    {
+        "name": "Transit Cargo",
+        "price": 790000,
+        "image": "assets/transit-cargo.webp",
+        "description": "Quần cargo / Xanh olive",
+        "alt": "Quần Transit Cargo màu xanh olive"
+    },
+    {
+        "name": "Block Hoodie",
+        "price": 690000,
+        "image": "assets/block-hoodie.webp",
+        "description": "Áo hoodie / Kem đá",
+        "alt": "Áo Block Hoodie màu kem đá"
+    },
+    {
+        "name": "Signal Cap",
+        "price": 290000,
+        "image": "assets/signal-cap.webp",
+        "description": "Phụ kiện / Đen than",
+        "alt": "Mũ Signal Cap màu đen than"
+    }
 ]
