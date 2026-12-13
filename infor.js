@@ -19,18 +19,19 @@ const DisplayInfor = async () => {
   }
   
 
-  document.querySelector(".product-title").innerHTML = product.name;
+document.querySelector(".product-title").innerHTML = product.name;
 
-  document.querySelector(".detail-price").innerHTML =
-    product.price.toLocaleString("vi-VN") + " ₫";
+document.querySelector(".detail-price").innerHTML =
+  product.price.toLocaleString("vi-VN") + " ₫";
 
-  document.querySelector(".detail-photo").src = product.image;
-  document.querySelector(".detail-photo").alt = product.alt;
+document.querySelector(".detail-photo").src = product.image;
+document.querySelector(".detail-photo").alt = product.alt;
 
-  document.querySelector(".detail-description").innerHTML = product.description;
+document.querySelector(".detail-description").innerHTML =
+  product.description;
 
-  document.querySelector("#product-detail").classList.add("loaded");
-  document.querySelector("#product-detail").hidden = false;
+// Hiện sản phẩm sau khi cập nhật
+document.querySelector("#product-detail").hidden = false;
 };
 
 DisplayInfor();

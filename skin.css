@@ -707,10 +707,3 @@ body:has(#size-xl:checked) .cart-size-xl {
     font-size: 72px;
   }
 }
-#product-detail {
-    visibility: hidden;
-}
-
-#product-detail.loaded {
-    visibility: visible;
-}
