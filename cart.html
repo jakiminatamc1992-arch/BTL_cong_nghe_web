@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Giỏ hàng của bạn tại Original." />
+    <title>Giỏ hàng | Original</title>
+    <link rel="stylesheet" href="skin.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+    <header class="site-header">
+      <p class="shipping-banner">Miễn phí vận chuyển cho đơn từ 1.200.000 ₫</p>
+      <div class="container header-inner">
+        <a class="wordmark" href="index.html" aria-label="Original – Trang chủ">ORIGINAL.</a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html">Trang chủ</a>
+          <a href="shop.html">Cửa hàng</a>
+        </nav>
+        <a class="cart-button" href="cart.html">
+          <img src="assets/shopping-bag.svg" alt="" width="19" height="19" />
+          <span id="cart-label">Giỏ hàng</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container page" id="noi-dung">
+      <h1 class="display page-title">GIỎ HÀNG</h1>
+
+      <div class="cart-layout">
+        <div>
+          <div class="cart-list" id="cart-container"></div>
+          <a class="underlined-link back-link continue-link" href="shop.html"><span aria-hidden="true">←</span> Tiếp tục mua sắm</a>
+        </div>
+        <aside class="summary-box" id="cart-summary" aria-label="Tóm tắt đơn hàng"></aside>
+      </div>
+
+      <div class="empty-cart" id="empty-cart" hidden>
+        <h2>Giỏ hàng của bạn đang trống.</h2>
+        <a class="button button-dark" href="shop.html">Khám phá cửa hàng <span aria-hidden="true">→</span></a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="wordmark footer-wordmark" href="index.html">ORIGINAL.</a>
+          <p class="footer-tagline">Streetwear unisex cho nhịp sống thành phố.</p>
+        </div>
+        <div class="shipping">
+          <p class="shipping-title">Giao hàng toàn quốc</p>
+          <p>Đổi size trong 7 ngày kể từ khi nhận hàng.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script src="cart-page.js"></script>
+  </body>
+</html>
