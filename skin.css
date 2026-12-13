@@ -66,10 +66,6 @@ h1,
 h2,
 h3,
 p {
-h1,
-h2,
-h3,
-p {
   margin: 0;
 }
 
@@ -657,7 +653,6 @@ body:has(#size-xl:checked) .cart-size-xl {
   cursor: pointer;
   pointer-events: auto;
 }
-
 
 .page {
   padding-block: 23px 64px;
