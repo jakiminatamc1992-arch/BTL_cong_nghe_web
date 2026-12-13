@@ -1,12 +1,4 @@
-const products = [
-    {
-        name: "",
-        category: "",
-        price: "",
-        image: "images/"
-    },
 
-];
 
 const DisplayProducts = () => {
     document.querySelector(".product-grid").innerHTML =
