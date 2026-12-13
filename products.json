@@ -1,5 +1,6 @@
 [
     {
+        "id": 1,
         "name": "Core Tee",
         "price": 420000,
         "image": "assets/core-tee.webp",
@@ -7,6 +8,7 @@
         "alt": "Áo thun Core Tee màu đen wash"
     },
     {
+        "id": 2,
         "name": "Transit Cargo",
         "price": 790000,
         "image": "assets/transit-cargo.webp",
@@ -14,6 +16,7 @@
         "alt": "Quần Transit Cargo màu xanh olive"
     },
     {
+        "id": 3,
         "name": "Block Hoodie",
         "price": 690000,
         "image": "assets/block-hoodie.webp",
@@ -21,6 +24,7 @@
         "alt": "Áo Block Hoodie màu kem đá"
     },
     {
+        "id": 4,
         "name": "Signal Cap",
         "price": 290000,
         "image": "assets/signal-cap.webp",
