@@ -5,33 +5,30 @@ const getProducts = async () => {
 };
 
 const DisplayInfor = async () => {
-  const products = await getProducts();
+    const products = await getProducts();
 
-  const url = window.location.search;
-  const id = Number(url.split("=")[1]);
+    const id = Number(
+        new URLSearchParams(window.location.search).get("id")
+    );
 
-  const product = products.find((item) => item.id === id);
+    const product = products.find(item => item.id === id);
 
-  if (!product) {
-    document.querySelector(".product-title").innerHTML =
-      "Không tìm thấy sản phẩm";
-    return;
-  }
-  
+    if (!product) {
+        console.log("Không tìm thấy sản phẩm");
+        return;
+    }
 
-document.querySelector(".product-title").innerHTML = product.name;
+    document.querySelector(".product-title").textContent = product.name;
+    document.querySelector(".detail-price").textContent =
+        product.price.toLocaleString("vi-VN") + " ₫";
 
-document.querySelector(".detail-price").innerHTML =
-  product.price.toLocaleString("vi-VN") + " ₫";
+    document.querySelector(".detail-photo").src = product.image;
+    document.querySelector(".detail-photo").alt = product.alt;
 
-document.querySelector(".detail-photo").src = product.image;
-document.querySelector(".detail-photo").alt = product.alt;
+    document.querySelector(".detail-description").textContent =
+        product.description;
 
-document.querySelector(".detail-description").innerHTML =
-  product.description;
-
-// Hiện sản phẩm sau khi cập nhật
-document.querySelector("#product-detail").hidden = false;
+    document.querySelector("#product-detail").hidden = false;
 };
 
 DisplayInfor();

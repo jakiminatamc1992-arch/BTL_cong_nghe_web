@@ -482,6 +482,9 @@ body:has(#size-xl:checked) .cart-size-xl {
   align-items: start;
   gap: clamp(38px, 5.07vw, 73px);
   max-width: 1244px;
+  .detail-grid[hidden] {
+    display: none;
+}
 }
 
 .detail-photo {
