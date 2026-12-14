@@ -2,8 +2,8 @@
 
 .cart-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 70px;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 50px;
   align-items: start;
 }
 
@@ -13,10 +13,10 @@
 
 .cart-row {
   display: grid;
-  grid-template-columns: 140px 1fr auto;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
   gap: 20px;
   align-items: center;
-  padding-block: 20px;
+  padding-block: 18px;
 }
 
 .cart-row + .cart-row {
@@ -76,4 +76,37 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
+}
+
+.cart-quantity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-control button {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 4px 9px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.quantity-control button:hover {
+  background: var(--stone);
+}
+
+.quantity-control .remove-product {
+  border: 0;
+  text-decoration: underline;
 }

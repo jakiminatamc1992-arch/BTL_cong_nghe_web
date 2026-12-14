@@ -22,43 +22,13 @@
           <a href="index.html">Trang chủ</a>
           <a href="shop.html" aria-current="location">Cửa hàng</a>
         </nav>
-        <button class="cart-button" type="button" popovertarget="gio-hang">
+        <a class="cart-button" href="cart/cart.html">
           <img src="assets/shopping-bag.svg" alt="" width="19" height="19" />
-          <span>Giỏ hàng<span class="cart-count"> (1)</span></span>
-        </button>
+          <span>Giỏ hàng <span class="cart-count"></span></span>
+        </a>
       </div>
     </header>
 
-    <section
-      class="cart-preview"
-      id="gio-hang"
-      popover
-      aria-labelledby="cart-title"
-    >
-      <div class="cart-preview-top">
-        <h2 id="cart-title">Giỏ hàng</h2>
-        <button
-          class="close-cart"
-          type="button"
-          popovertarget="gio-hang"
-          popovertargetaction="hide"
-          aria-label="Đóng giỏ hàng"
-        >
-          ×
-        </button>
-      </div>
-      <p class="cart-empty">Giỏ hàng của bạn đang trống.</p>
-      <div class="cart-item">
-        <p>
-          <strong>Core Tee</strong> · Đen wash · Cỡ
-          <span class="cart-size cart-size-s">S</span>
-          <span class="cart-size cart-size-m">M</span>
-          <span class="cart-size cart-size-l">L</span>
-          <span class="cart-size cart-size-xl">XL</span>
-        </p>
-        <p>1 × 420.000 ₫</p>
-      </div>
-    </section>
 
     <main class="container detail" id="noi-dung">
       <a class="back-link underlined-link" href="shop.html"
@@ -162,7 +132,7 @@
       </div>
       
     </footer>
-      <script src="cart.js"></script>
+      <script src="/cart/cart.js"></script>
       <script src="infor.js"></script>
     </body>
 </html>
