@@ -1,18 +1,18 @@
 
 const CART_KEY = "original_cart";
 
-// Lấy dữ liệu giỏ hàng
+
 const getCart = () => {
     return JSON.parse(localStorage.getItem(CART_KEY)) || [];
 };
 
-// Lưu dữ liệu
+
 const saveCart = (cart) => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     updateCartCount();
 };
 
-// Thêm sản phẩm
+
 const addToCart = (product, size) => {
     const cart = getCart();
 
@@ -37,7 +37,7 @@ const addToCart = (product, size) => {
     saveCart(cart);
 };
 
-// Xóa sản phẩm
+
 const removeFromCart = (id, size) => {
     const cart = getCart().filter(item =>
         !(item.id === id && item.size === size)
@@ -46,7 +46,7 @@ const removeFromCart = (id, size) => {
     saveCart(cart);
 };
 
-// Cập nhật số lượng
+
 const updateQuantity = (id, size, quantity) => {
     const cart = getCart();
 
@@ -61,7 +61,7 @@ const updateQuantity = (id, size, quantity) => {
     saveCart(cart);
 };
 
-// Tính tổng tiền
+
 const getTotal = () => {
     return getCart().reduce(
         (total, item) => total + item.price * item.quantity,
@@ -69,7 +69,7 @@ const getTotal = () => {
     );
 };
 
-// Đếm tổng số lượng sản phẩm
+
 const updateCartCount = () => {
     const count = getCart().reduce(
         (total, item) => total + item.quantity,
@@ -81,7 +81,7 @@ const updateCartCount = () => {
     });
 };
 
-// Chia sẻ hàm cho cart-page.js
+
 window.Cart = {
     getCart,
     saveCart,
@@ -92,12 +92,12 @@ window.Cart = {
     updateCartCount
 };
 
-// Xử lý nút thêm vào giỏ ở trang chi tiết
+
 const addButton = document.querySelector("#core-in-cart");
 
 if (addButton) {
 
-    // Lấy URL của products.json dựa trên vị trí cart.js
+   
     const scriptURL = document.currentScript.src;
     const productsURL = new URL("../products.json", scriptURL);
 
@@ -140,5 +140,5 @@ if (addButton) {
     });
 }
 
-// Khởi tạo số lượng trên header
+
 updateCartCount();
