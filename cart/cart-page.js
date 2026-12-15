@@ -27,7 +27,7 @@ const renderCart = () => {
     const emptyCart = document.querySelector("#empty-cart");
     const cartLayout = document.querySelector(".cart-layout");
 
-    // Kiểm tra giỏ hàng trống
+    
     if (cart.length === 0) {
         cartLayout.hidden = true;
         emptyCart.hidden = false;
@@ -37,7 +37,7 @@ const renderCart = () => {
     cartLayout.hidden = false;
     emptyCart.hidden = true;
 
-    // Hiển thị danh sách sản phẩm
+
     cartContainer.innerHTML = cart.map(item => `
     <div class="cart-row">
         <img src="../${item.image}" alt="${item.alt}">
@@ -72,7 +72,7 @@ const renderCart = () => {
         </p>
     </div>
 `).join("");
-    // Tính tổng tiền
+    
 const subtotal = Cart.getTotal();
 
 const shipping = subtotal >= FREE_SHIPPING_LIMIT
@@ -107,7 +107,7 @@ const total = subtotal + shipping;
     `;
 };
 
-// Xử lý các nút trong giỏ hàng
+
 document.querySelector("#cart-container").addEventListener("click", (e) => {
     const button = e.target.closest("button[data-action]");
 
