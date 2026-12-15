@@ -55,7 +55,11 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   min-width: 900px;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -606,6 +610,7 @@ body:has(#size-xl:checked) .cart-size-xl {
 /* Chân trang */
 
 .site-footer {
+  margin-top: auto;
   background: var(--ink);
   color: var(--muted-light);
 }
