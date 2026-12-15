@@ -15,7 +15,6 @@ const saveCart = (cart) => {
 // Thêm sản phẩm
 const addToCart = (product, size) => {
     const cart = getCart();
-    Cart.updateCartCount();
 
     const existing = cart.find(item =>
         item.id === product.id && item.size === size
