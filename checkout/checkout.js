@@ -215,9 +215,12 @@
       };
 
       localStorage.setItem("original_last_order", JSON.stringify(orderData));
+
+
       clearCartItems(items);
-      updateCartLabel([]);
-      renderOrderSuccess(orderData);
+
+
+      window.location.href = "../success/success.html";
     });
   }
 })();
